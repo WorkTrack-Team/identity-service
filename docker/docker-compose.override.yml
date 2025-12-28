@@ -1,0 +1,12 @@
+# Файл для локальной разработки
+# Используется автоматически при запуске docker-compose up
+# Для использования: docker-compose -f docker-compose.yml -f docker-compose.override.yml up
+
+services:
+  identity-api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    volumes:
+      - ../src/Identity.Api:/app/src/Identity.Api
+    command: dotnet watch run --project /app/src/Identity.Api/Identity.Api.csproj

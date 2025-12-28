@@ -1,0 +1,57 @@
+<Project>
+  <!-- Наследуем настройки из корневого Directory.Build.props (если есть) -->
+  <!-- В сгенерированном проекте этот файл будет в корне -->
+
+  <PropertyGroup>
+    <!-- Общие настройки для всех проектов WorkTrack -->
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Code Analysis -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- StyleCop -->
+    <!--
+      SA1600 - Elements should be documented: Отключено для приватных методов и внутренних классов
+      SA1633 - File should have header: Отключено - заголовки файлов не обязательны
+      SA1200 - Using directives should be placed correctly: Отключено - порядок using не критичен
+      SA1623 - Property summary documentation should begin with 'Gets' or 'Sets': Отключено - строгое требование к формату
+      SA1202 - Elements should be ordered by access: Отключено - порядок элементов не критичен
+      SA1101 - Prefix local calls with this: Отключено - использование this не обязательно
+      SA1642 - Constructor summary documentation should begin with standard text: Отключено - конструкторы не нужно документировать
+      SA1309 - Field names should not begin with underscore: Отключено через .editorconfig - требуем подчеркивание для приватных полей
+    -->
+    <NoWarn>$(NoWarn);SA1600;SA1633;SA1200;SA1623;SA1202;SA1101;SA1642;SA1309;S125;</NoWarn>
+
+    <!-- .NET Analyzers -->
+    <!--
+      CA1873 - Use 'Memory<T>' or 'Span<T>': Отключено - ТРЕБУЕТ РЕШЕНИЯ: не всегда применимо, может усложнить код
+      CA1848 - Use the LoggerMessage delegates: Отключено - требует больше кода, не всегда оправдано
+      CA1307 - Specify StringComparison: Отключено - ТРЕБУЕТ РЕШЕНИЯ: не всегда критично, может усложнить код
+      CA2007 - Consider calling ConfigureAwait on the awaited task: Отключено - не критично для ASP.NET Core
+      CA1034 - Nested types should not be visible: Отключено - вложенные типы допустимы
+      CA1805 - Do not initialize unnecessarily: Отключено - ТРЕБУЕТ РЕШЕНИЯ: явная инициализация значений по умолчанию
+    -->
+    <NoWarn>$(NoWarn);CA1873;CA1848;CA1307;CA2007;CA1034;CA1805;CA1812;S125;</NoWarn>
+
+    <!-- SonarAnalyzer -->
+    <!--
+      S2365 - Properties should not copy collections: Отключено - ТРЕБУЕТ РЕШЕНИЯ: свойства, возвращающие коллекции
+    -->
+    <NoWarn>$(NoWarn);S2365;S125;</NoWarn>
+
+    <!-- NuGet -->
+    <!--
+      NU1507 - Multiple package sources: Подавляем предупреждение о нескольких источниках пакетов
+      при использовании централизованного управления пакетами
+    -->
+    <NoWarn>$(NoWarn);NU1507;</NoWarn>
+  </PropertyGroup>
+</Project>

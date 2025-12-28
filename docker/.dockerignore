@@ -1,0 +1,67 @@
+# Build artifacts
+**/bin/
+**/obj/
+**/out/
+**/.vs/
+**/.idea/
+**/*.user
+**/*.suo
+**/*.sln.docstates
+
+# Test projects
+tests/
+**/tests/
+**/*Tests/
+**/*Test/
+
+# Node modules
+**/node_modules/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+**/*.md
+!README.md
+
+# Docker files
+docker/
+Dockerfile/
+
+# CI/CD
+.github/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+**/*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NuGet packages (will be restored in Docker)
+**/packages/
+*.nupkg
+
+# Coverage reports
+coverage/
+*.coverage
+*.coveragexml
+
+# Test results
+TestResults/
+*.trx

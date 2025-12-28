@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package identity.authorization;
+
+option csharp_namespace = "Identity.Contracts.Protos";
+
+// Сервис для проверки доступа
+service AuthorizationFacade {
+  // Проверяет, имеет ли пользователь указанное разрешение
+  rpc HasPermission (HasPermissionRequest) returns (HasPermissionResponse);
+  
+  // Проверяет, имеет ли пользователь хотя бы одно из указанных разрешений
+  rpc HasAnyPermission (HasAnyPermissionRequest) returns (HasPermissionResponse);
+  
+  // Проверяет, имеет ли пользователь все указанные разрешения
+  rpc HasAllPermissions (HasAllPermissionsRequest) returns (HasPermissionResponse);
+  
+  // Получает все разрешения пользователя
+  rpc GetUserPermissions (GetUserPermissionsRequest) returns (GetUserPermissionsResponse);
+}
+
+// Запрос для проверки одного разрешения
+message HasPermissionRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+  string permission = 3;
+}
+
+// Запрос для проверки любого из разрешений
+message HasAnyPermissionRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+  repeated string permissions = 3;
+}
+
+// Запрос для проверки всех разрешений
+message HasAllPermissionsRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+  repeated string permissions = 3;
+}
+
+// Запрос для получения всех разрешений пользователя
+message GetUserPermissionsRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+}
+
+// Ответ с результатом проверки разрешения
+message HasPermissionResponse {
+  bool has_permission = 1;
+}
+
+// Ответ со списком разрешений пользователя
+message GetUserPermissionsResponse {
+  repeated string permissions = 1;
+}
